@@ -1,0 +1,110 @@
+
+/* General layout */
+body {
+  margin: 0;
+  display: block;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f4f7fb;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+#root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* Main content */
+main {
+  max-width: 800px;
+  margin: 80px auto;
+  padding: 48px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Headings */
+h1 {
+  color: #17365d;
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  color: #16856d;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+/* Text */
+p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #475569;
+}
+
+/* Smaller screens */
+@media (max-width: 900px) {
+  main {
+    margin: 24px 16px;
+    padding: 24px;
+  }
+}
+
+/* Button container */
+.button-container {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.button-container button {
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Register button */
+.button-container button:first-child {
+  background-color: #17365d;
+  color: white;
+}
+
+.button-container button:first-child:hover {
+  background-color: #28578a;
+}
+
+/* Verify button */
+.button-container button:last-child {
+  background-color: #16856d;
+  color: white;
+}
+
+.button-container button:last-child:hover {
+  background-color: #116b58;
+}
+
+/* Document sections */
+section {
+  margin-top: 32px;
+  padding: 24px;
+  background-color: #f4f7fb;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Keyboard accessibility */
+.button-container button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
