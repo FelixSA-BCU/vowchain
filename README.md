@@ -43,3 +43,14 @@ PDF documents will be processed locally in the browser and will not be uploaded 
 ## Project Status
 
 Development in progress.
+
+## Sepolia Deployment
+
+VowChain is deployed on the Ethereum Sepolia testnet.
+
+- Network: Ethereum Sepolia
+- Chain ID: 11155111
+- Contract address: 0x884f383142a2d21c820349f3ff32d695ecb165f6
+
+View the deployed contract:
+https://sepolia.etherscan.io/address/0x884f383142a2d21c820349f3ff32d695ecb165f6
