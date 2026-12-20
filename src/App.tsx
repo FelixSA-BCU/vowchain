@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import './App.css'
 import PdfHashUploader from "./components/pdfHashUploader";
+import WalletConnect from "./components/WalletConnect";
 
 function App() {
   const [activeSection, setActiveSection] = useState<
@@ -45,6 +46,7 @@ function App() {
           </p>
 
           <PdfHashUploader />
+          <WalletConnect />
         </section>
       )}
 
