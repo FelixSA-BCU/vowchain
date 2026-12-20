@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import './App.css'
+import PdfHashUploader from "./components/pdfHashUploader";
 
 function App() {
   const [activeSection, setActiveSection] = useState<
@@ -42,6 +43,8 @@ function App() {
             Select a PDF document to register its digital
             fingerprint on the blockchain.
           </p>
+
+          <PdfHashUploader />
         </section>
       )}
 
