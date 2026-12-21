@@ -53,6 +53,7 @@ export default function PdfHashUploader() {
       const txHash = await registerDocumentOnChain(hash);
       setTransactionHash(txHash);
     
+    
     } catch (err) {
       const message = err instanceof Error ? err.message : "";
 
@@ -60,12 +61,17 @@ export default function PdfHashUploader() {
         setRegistrationError(
           "Transaction cancelled. No document was registered."
         );
+      } else if (message.includes("This document is already registered.")) {
+        setRegistrationError(
+          "This document is already registered."
+        );
       } else {
         setRegistrationError(
           "Registration failed. Please try again."
         );
         console.error("Registration error:", err);
       }
+    
     } finally {
       setIsRegistering(false);
     }
