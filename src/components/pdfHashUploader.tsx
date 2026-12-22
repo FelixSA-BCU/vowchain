@@ -65,6 +65,13 @@ export default function PdfHashUploader() {
         setRegistrationError(
           "This document is already registered."
         );
+
+      } else if (
+        /insufficient sepolia eth|insufficient funds|insufficient balance|not enough funds/i.test(message)
+      ) {
+        setRegistrationError(
+          "Insufficient Sepolia ETH. Please add test ETH to your wallet."
+        );
       } else {
         setRegistrationError(
           "Registration failed. Please try again."
