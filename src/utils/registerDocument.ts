@@ -54,6 +54,17 @@ export async function registerDocumentOnChain(
     transport: http("https://ethereum-sepolia-rpc.publicnode.com"),
   });
 
+  // Check the wallet balance before registration
+  const balance = await publicClient.getBalance({
+    address: account,
+  });
+
+  if (balance === 0n) {
+    throw new Error(
+      "Insufficient Sepolia ETH. Please add test ETH to your wallet."
+    );
+  }
+
   // Simulate the transaction before sending it
   const { request } = await publicClient.simulateContract({
     address: VOWCHAIN_ADDRESS,
