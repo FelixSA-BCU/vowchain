@@ -2,6 +2,9 @@
 import { useState, type ChangeEvent } from "react";
 import { hashPdf } from "../utils/hashPdf";
 import { registerDocumentOnChain } from "../utils/registerDocument";
+import { generateRegistrationReceipt } from "../utils/generateReceipt";
+import { downloadRegistrationReceipt } from "../utils/downloadReceipt";
+
 
 export default function PdfHashUploader() {
   const [fileName, setFileName] = useState("");
@@ -9,8 +12,10 @@ export default function PdfHashUploader() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isRegistering, setIsRegistering] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
   const [registrationError, setRegistrationError] = useState("");
-  const [transactionHash, setTransactionHash] = useState("");
+  const [transactionHash, setTransactionHash] = useState<`0x${string}` | "">("");
+
 
 
   async function handleFileChange(
@@ -84,6 +89,33 @@ export default function PdfHashUploader() {
     }
   }
 
+async function handleDownloadReceipt() {
+  if (!hash || !transactionHash) {
+    return;
+  }
+
+  setRegistrationError("");
+  setIsDownloading(true);
+
+  try {
+    // Get verified registration data from Sepolia
+    const receipt = await generateRegistrationReceipt(
+      hash,
+      transactionHash
+    );
+
+    // Download the receipt as JSON
+    downloadRegistrationReceipt(receipt);
+  } catch (err) {
+    console.error("Receipt generation error:", err);
+    setRegistrationError(
+      "Failed to generate receipt. Please try again."
+    );
+  } finally {
+    setIsDownloading(false);
+  }
+}
+
   return (
     <div>
       <h2>Hash PDF Document</h2>
@@ -135,6 +167,15 @@ export default function PdfHashUploader() {
              >
                 View transaction on Etherscan
               </a>
+
+              <button
+                onClick={handleDownloadReceipt}
+                disabled={isDownloading}
+              >
+                {isDownloading
+                  ? "Generating Receipt..."
+                  : "Download Receipt"}
+              </button>
             </div>
          )}
        </div>
