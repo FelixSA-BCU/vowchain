@@ -13,6 +13,7 @@ export default function PdfHashUploader() {
   const [isLoading, setIsLoading] = useState(false);
   const [isRegistering, setIsRegistering] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [receiptMessage, setReceiptMessage] = useState("");
   const [registrationError, setRegistrationError] = useState("");
   const [transactionHash, setTransactionHash] = useState<`0x${string}` | "">("");
 
@@ -30,6 +31,7 @@ export default function PdfHashUploader() {
     setError("");
     setRegistrationError("");
     setTransactionHash("");
+    setReceiptMessage("");
     setIsLoading(true);
 
     try {
@@ -95,6 +97,7 @@ async function handleDownloadReceipt() {
   }
 
   setRegistrationError("");
+  setReceiptMessage("");
   setIsDownloading(true);
 
   try {
@@ -106,6 +109,12 @@ async function handleDownloadReceipt() {
 
     // Download the receipt as JSON
     downloadRegistrationReceipt(receipt);
+    
+     // Show confirmation after starting the download
+    setReceiptMessage(
+      "Receipt generated successfully! Your JSON download has started."
+    );
+
   } catch (err) {
     console.error("Receipt generation error:", err);
     setRegistrationError(
@@ -176,11 +185,14 @@ async function handleDownloadReceipt() {
                   ? "Generating Receipt..."
                   : "Download Receipt"}
               </button>
-            </div>
-         )}
-       </div>
-     )}
 
+              {receiptMessage && (
+                <p role="status">{receiptMessage}</p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
