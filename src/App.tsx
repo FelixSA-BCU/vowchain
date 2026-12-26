@@ -3,6 +3,8 @@ import { useState } from 'react'
 import './App.css'
 import PdfHashUploader from "./components/pdfHashUploader";
 import WalletConnect from "./components/WalletConnect";
+import VerifyDocument from "./components/VerifyDocument";
+
 
 function App() {
   const [activeSection, setActiveSection] = useState<
@@ -51,13 +53,7 @@ function App() {
       )}
 
       {activeSection === 'verify' && (
-        <section>
-          <h2>Verify a Document</h2>
-          <p>
-            Verify that your PDF document matches a
-            previously registered blockchain record.
-          </p>
-        </section>
+        <VerifyDocument />
       )}
     </main>
   )
