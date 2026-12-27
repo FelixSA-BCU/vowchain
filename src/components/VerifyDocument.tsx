@@ -11,6 +11,7 @@ export default function VerifyDocument() {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
   const [pdfHash, setPdfHash] = useState("");
+  const [pdfError, setPdfError] = useState("");
   const [receiptHash, setReceiptHash] = useState("");
   const [receiptTransactionHash, setReceiptTransactionHash] = useState("");
   const [receiptError, setReceiptError] = useState("");
@@ -113,6 +114,7 @@ export default function VerifyDocument() {
 
             setPdfFile(file);
             setPdfHash("");
+            setPdfError("");
             setIsRegistered(null);
             setIsTransactionVerified(null);
             setChainError("");
@@ -124,12 +126,21 @@ export default function VerifyDocument() {
                 setPdfHash(hash);
               } catch (error) {
                 console.error("Failed to hash PDF:", error);
+                setPdfError(
+                  error instanceof Error 
+                    ? error.message
+                    : "Could not read the selected PDF."
+                );
               }
             }
           }}
 
         />
         {pdfFile && <p>Selected PDF: {pdfFile.name}</p>}
+
+        {pdfError && (
+          <p role="alert">{pdfError}</p>
+        )}
 
         {pdfHash && (
           <p style={{ overflowWrap: "anywhere" }}>
