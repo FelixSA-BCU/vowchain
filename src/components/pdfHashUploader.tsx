@@ -1,4 +1,3 @@
-
 import { useState, type ChangeEvent } from "react";
 import { hashPdf } from "../utils/hashPdf";
 import { registerDocumentOnChain } from "../utils/registerDocument";
@@ -16,8 +15,6 @@ export default function PdfHashUploader() {
   const [receiptMessage, setReceiptMessage] = useState("");
   const [registrationError, setRegistrationError] = useState("");
   const [transactionHash, setTransactionHash] = useState<`0x${string}` | "">("");
-
-
 
   async function handleFileChange(
     event: ChangeEvent<HTMLInputElement>
@@ -101,16 +98,14 @@ async function handleDownloadReceipt() {
   setIsDownloading(true);
 
   try {
-    // Get verified registration data from Sepolia
+    
     const receipt = await generateRegistrationReceipt(
       hash,
       transactionHash
     );
 
-    // Download the receipt as JSON
     downloadRegistrationReceipt(receipt);
     
-     // Show confirmation after starting the download
     setReceiptMessage(
       "Receipt generated successfully! Your JSON download has started."
     );
@@ -130,6 +125,7 @@ async function handleDownloadReceipt() {
       <h2>Hash PDF Document</h2>
 
       <input
+        className="pdf-file-input"
         type="file"
         accept=".pdf,application/pdf"
         onChange={handleFileChange}
@@ -142,7 +138,6 @@ async function handleDownloadReceipt() {
 
       {error && <p role="alert">{error}</p>}
 
-      
       {hash && (
         <div>
           <h3>SHA-256 Hash</h3>

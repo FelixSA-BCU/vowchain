@@ -1,11 +1,9 @@
-
 import { useState } from "react";
 import { hashPdf } from "../utils/hashPdf";
 import { isDocumentRegistered } from "../utils/checkRegistration";
 import { verifyRegistrationTransaction } from "../utils/verifyRegistrationTransaction";
 import { sepolia } from "viem/chains";
 import { VOWCHAIN_ADDRESS } from "../config/vowChain";
-
 
 export default function VerifyDocument() {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
@@ -24,7 +22,6 @@ export default function VerifyDocument() {
     useState(false);
   const [transactionError, setTransactionError] = useState("");
 
-  
   async function handleCheckRegistration() {
     if (
       !pdfHash ||
@@ -105,6 +102,7 @@ export default function VerifyDocument() {
       <div>
         <label htmlFor="verify-pdf">PDF Document</label>
         <input
+          className="pdf-file-input"
           id="verify-pdf"
           type="file"
           accept=".pdf,application/pdf"
@@ -152,6 +150,7 @@ export default function VerifyDocument() {
       <div>
         <label htmlFor="verify-receipt">JSON Receipt</label>
         <input
+          className="pdf-file-input"
           id="verify-receipt"
           type="file"
           accept=".json,application/json"
