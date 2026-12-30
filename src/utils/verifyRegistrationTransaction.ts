@@ -1,4 +1,3 @@
-
 import {
   createPublicClient,
   http,
@@ -26,25 +25,21 @@ export async function verifyRegistrationTransaction(
   documentHash: Hex,
   transactionHash: Hex
 ): Promise<boolean> {
-  // Retrieve the transaction receipt from Sepolia
+  
   const receipt = await publicClient.getTransactionReceipt({
     hash: transactionHash,
   });
 
-  // Check that the transaction succeeded
   if (receipt.status !== "success") {
     return false;
   }
 
-  // Decode the registration events
   const events = parseEventLogs({
     abi: VOWCHAIN_ABI,
     logs: receipt.logs,
     eventName: "DocumentRegistered",
   });
 
-  // Confirm the event came from our contract
-  // and contains the expected document hash
   return events.some(
     (event) =>
       event.address.toLowerCase() ===

@@ -1,4 +1,3 @@
-
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import VerifyDocument from "./VerifyDocument";
@@ -330,7 +329,6 @@ describe("VerifyDocument", () => {
 
     await screen.findByText(/Document verified successfully!/);
 
-    // Simulate a different hash for the new PDF
     vi.mocked(hashPdf).mockResolvedValueOnce(
       ("0x" + "c".repeat(64)) as `0x${string}`
      );
@@ -343,12 +341,10 @@ describe("VerifyDocument", () => {
       target: { files: [secondPdf] },
     });
 
-    // Previous verification must disappear
     expect(
       screen.queryByText(/Document verified successfully!/)
     ).toBeNull();
 
-    // New PDF must produce a mismatch
     await screen.findByText(/Mismatch: The PDF does not match/);
   });
 
@@ -396,7 +392,6 @@ describe("VerifyDocument", () => {
 
     await screen.findByText(/Document verified successfully!/);
 
-    // Select another receipt with a different document hash
     const newReceipt = {
       ...receipt,
       documentHash: "0x" + "c".repeat(64),

@@ -1,4 +1,3 @@
-
 import "viem/window";
 import {
   createPublicClient,
@@ -20,7 +19,6 @@ export async function registerDocumentOnChain(
     throw new Error("MetaMask is not installed.");
   }
 
-  // Check that MetaMask is using Sepolia
   const chainId = await provider.request({
     method: "eth_chainId",
   });
@@ -29,7 +27,6 @@ export async function registerDocumentOnChain(
     throw new Error("Please switch MetaMask to Ethereum Sepolia.");
   }
 
-  // Connect to the authorized wallet
   const walletClient = createWalletClient({
     chain: sepolia,
     transport: custom(provider),
@@ -41,20 +38,17 @@ export async function registerDocumentOnChain(
     throw new Error("Please connect your wallet first.");
   }
 
-  // Check if the document is already registered
   const alreadyRegistered = await isDocumentRegistered(hash);
 
   if (alreadyRegistered) {
     throw new Error("This document is already registered.");
   }
 
-  // Connect to Sepolia for contract reads
   const publicClient = createPublicClient({
     chain: sepolia,
     transport: http("https://ethereum-sepolia-rpc.publicnode.com"),
   });
 
-  // Check the wallet balance before registration
   const balance = await publicClient.getBalance({
     address: account,
   });
@@ -65,7 +59,6 @@ export async function registerDocumentOnChain(
     );
   }
 
-  // Simulate the transaction before sending it
   const { request } = await publicClient.simulateContract({
     address: VOWCHAIN_ADDRESS,
     abi: VOWCHAIN_ABI,
@@ -74,10 +67,8 @@ export async function registerDocumentOnChain(
     account,
   });
 
-  // Ask MetaMask to send the transaction
   const transactionHash = await walletClient.writeContract(request);
 
-  // Wait for blockchain confirmation
   const receipt = await publicClient.waitForTransactionReceipt({
     hash: transactionHash,
   });

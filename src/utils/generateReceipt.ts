@@ -1,4 +1,3 @@
-
 import "viem/window";
 import {
   createPublicClient,
@@ -33,7 +32,6 @@ export async function generateRegistrationReceipt(
     transport: custom(provider),
   });
 
-  // Get the confirmed transaction receipt
   const receipt = await publicClient.getTransactionReceipt({
     hash: transactionHash,
   });
@@ -42,14 +40,12 @@ export async function generateRegistrationReceipt(
     throw new Error("Transaction was not successful.");
   }
 
-  // Read registration events from the transaction
   const events = parseEventLogs({
     abi: VOWCHAIN_ABI,
     logs: receipt.logs,
     eventName: "DocumentRegistered",
   });
 
-  // Find the event from our contract and document
   const registration = events.find(
     (event) =>
       event.address.toLowerCase() ===
@@ -61,7 +57,6 @@ export async function generateRegistrationReceipt(
     throw new Error("Document registration event not found.");
   }
 
-  // Build the registration receipt
   return {
     version: 1,
     documentHash,

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { connectMetaMask } from "../utils/connectWallet";
 
@@ -24,7 +23,7 @@ useEffect(() => {
   }
 
   function handleAccountsChanged(accounts: string[]) {
-    // Clear the previous wallet connection
+    
     setAddress("");
 
     if (accounts.length === 0) {
